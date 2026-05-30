@@ -4,7 +4,7 @@ import re
 from telebot import types
 
 # Настройка агента, как в вашем коде
-wikipedia.set_user_agent("TelegramWordBot/1.0 (contact: glabik.zobia0@gmail.com)")
+wikipedia.set_user_agent("TelegramWordBot/1.0 (contact: glebik.zobia0@gmail.com)")
 
 bot = telebot.TeleBot("8277317394:AAH2K8-ZFdIkj8qKXDnCqbiNgu_v-iP22wk")
 
@@ -15,7 +15,7 @@ def getwiki(s):
         # Шаг 1: Проверяем, есть ли точное совпадение. Если нет, ищем похожие статьи
         search_results = wikipedia.search(s)
         if not search_results:
-            return "❌ Слово не найдено в Википедии Глеба. Попробуйте другое."
+            return "❌ Слово не найдено у Глеба в Википедии. Попробуйте другое."
         
         # Берем наиболее подходящую страницу из поиска
         page_title = search_results[0]
@@ -52,7 +52,7 @@ def start(message):
     
     bot.send_message(
         message.chat.id, 
-        "Привет! Отправь мне любое слово, и я найду его значение в Википедии у Глеба. 🧐", 
+        "Привет! Отправь мне любое слово, и я найду его значение у Глеба в Википедии. 🧐", 
         reply_markup=markup,
         parse_mode="Markdown"
     )
@@ -61,7 +61,7 @@ def start(message):
 @bot.message_handler(content_types=["text"])
 def handle_text(message):
     if message.text == "💡 Как пользоваться?":
-        bot.send_message(message.chat.id, "Просто отправьте мне слово или фразу (например: *Шкаф* или *Ясная погода*), и я пришлю значение.")
+        bot.send_message(message.chat.id, "Просто отправьте мне слово или фразу (например: *Шкаф* или *Ясная погода*), и я пришлю значеие.")
         return
 
     # Показываем пользователю визуальный статус, что бот «печатает» ответ
